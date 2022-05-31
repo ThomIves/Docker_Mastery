@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>0 Docker Concepts and Install</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<h1 id="journey-to-docker-mastery">Journey To Docker Mastery</h1>
+<figure>
+<img src="Docker_Logo.png" alt="Docker Logo" /><figcaption>Docker Logo</figcaption>
+</figure>
+<p>I confess that the first time I started using docker, I felt confused. I can use the containers of others. I can probably fumble through making my own container. I might be able to make my own environment of containers with a lot of pain and leveraging from others works. But I got to a point where <strong>I REALLY WANTED TO UNDERSTAND DOCKER!</strong> I want to understand it deeply now and become very effective with it. Thank God a professional need arose that warranted me taking the time to learn it better.</p>
+<h2 id="docker-tutorial-for-beginners-on-youtube-by-programming-with-mosh">“Docker Tutorial For Beginners” on YouTube by Programming with Mosh</h2>
+<p>I did an initial search, and found a course on YouTube given by <strong>Programming with Mosh</strong> called <a href="https://www.youtube.com/watch?v=pTFZFxd4hOI&amp;t=7s">Docker Tutorial for Beginners</a>. If you are seeking to build your own set of references for learning and reviewing Docker, I highly recommend Mosh’s Docker course.</p>
+<h2 id="what-is-docker">What Is Docker?</h2>
+<p>A platform for building, running, and shipping applications so that IF, they run correctly on your machine, they will run correctly on someone else’s machine.</p>
+<p>Why will it NOT sometimes work on other machines WHEN you do NOT use Docker? Here are some common example reasons. * One or more necessary files aren’t included on the new machine that weren’t transferred. * There is a software version mismatch. * There is a configuration mismatch on the new machine.</p>
+<p>Why will your application most likely work when you use Docker containers and environments? We can put all the packages and configurations needed in our containers and environment of containers. Then we ship that environment of containers. It’s as though we have a large ocean going ship with containers on it. We load our interactive containers (application) on the ship (an environment) and deliver the ship anywhere. What does the new host machine need to run your application? It only needs to be running Docker too.</p>
+<p>I like to think of Docker as being <em>LIKE</em>, but more extensive than, a Python virtual environment. In a Python virtual environment, you can control the versions of your packages in isolation from other Python environments. Now, imagine extending that type of lite weight isolation to programs other than Python. And even more, imagine that this “container” has it’s own file system. Now that’s extensive isolation. That’s like a steel shipping container. And like a steel shipping container, it’s reusable and shippable to anywhere.</p>
+<p>I also like to think of Docker containers as being <em>LIKE</em> a virtual machine. They provides the isolation level of a virtual machines but use much fewer resources. They use the host OS and other host machine resources, but, again, each container has its own file system. The containers can interact with each other too to form a complete application of interactive containers. These interactive containers are called environments. When someone that wants to use our applications, they load our Docker environments with our interactive Docker containers. They don’t have to spend a ton of time setting things up on their machine to get our shared applications to run.</p>
+<h2 id="installing-docker">Installing Docker</h2>
+<p>You can sometimes hit issues installing docker, and I certainly did this time. I chose the install from repo method each time. After some searching, I settled on the 2nd method for a repo based install on this page - <a href="https://www.how2shout.com/linux/2-ways-to-install-docker-engine-on-linux-mint/">3 Ways to Install Docker Engine on Linux Mint</a>.</p>
+<p>Why did I not put those commands in here? They could change from the time of this writing to the time you need them. For your sake, do a fresh Google / Web search.</p>
+<h2 id="completely-removing-docker-from-your-system">Completely Removing Docker From Your System</h2>
+<p>If you are like me, when learning or relearning or reviewing, you become uncomfortable with your memory regarding the way that you installed things the first time you were learning a new tool, OR you need some massive upgrades, and you just want to start from scratch to understand the latest install and setup practices. Well, that happened to me this time, so I wanted to add a section for such work here too.</p>
+<p>First, IF and ONLY IF, you want to remove all old containers, running and not running, use the following.</p>
+<pre class="shell"><code>sudo docker system prune -a</code></pre>
+<p>If you only want to remove certain containers, please study <a href="https://www.digitalocean.com/community/tutorials/how-to-remove-docker-images-containers-and-volumes">How To Remove Docker Images, Containers, and Volumes</a>.</p>
+<p>To remove docker from your system, start with the top of <a href="https://docs.docker.com/engine/install/ubuntu/">Install Docker Engine on Ubuntu</a>.</p>
+<p>From there, I learned to use the following to remove all old instances of Docker.</p>
+<pre class="shell"><code>sudo apt-get remove docker docker-engine docker.io containerd runc</code></pre>
+<p>As an option for doing an extremely complete removal, go to the very bottom of that same link <a href="https://docs.docker.com/engine/install/ubuntu/#uninstall-docker-engine">HERE</a>.</p>
+<p>Per that section, I also hunted for other things to clean up. I found a <code>.docker</code> directory in my Linux home directory, so I deleted that. I also assured myself that there were no docker related entries in my <code>.bashrc</code> file that lives in our Linux home directories.</p>
+<h2 id="installing-docker-on-your-system">Installing Docker On Your System</h2>
+<p>The prerequisites needed are the following.</p>
+<p>We need to install: * ca-certificates * curl * gnupg * lsb-release</p>
+<p>These installs help us to prepare for installing Docker and Docker Compose from the Docker repositories.</p>
+<p>We can do all of these installs using:</p>
+<pre class="shell"><code>sudo apt-get install ca-certificates &amp;&amp;
+sudo apt-get install curl &amp;&amp;
+sudo apt-get install gnupg &amp;&amp;
+sudo apt-get install lsb-release</code></pre>
+<p>The <code>&amp;&amp;</code>’s tell the Linux command terminal to run the next command ONLY IF the previous command(s) was/were successful.</p>
+<h3 id="creating-a-secure-pathway-between-your-machine-and-the-docker-official-repositories">Creating A Secure Pathway Between Your Machine And The Docker Official Repositories</h3>
+<p>This next group of commands is quite involved. Let’s take an initial look at them and then go through them piece by piece.</p>
+<pre class="shell"><code>curl -fsSL https://download.docker.com/linux/ubuntu/gpg | \
+    sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg &amp;&amp;
+echo &quot;deb [arch=$(dpkg --print-architecture) \
+    signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] \
+    https://download.docker.com/linux/ubuntu focal stable&quot; | \
+    sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null &amp;&amp;
+sudo apt-get update</code></pre>
+<p>There are many options for <code>curl</code>. Let’s look them up with <code>curl --help</code>.</p>
+<ul>
+<li><code>f</code> is <code>-f, --fail          Fail silently (no output at all) on HTTP errors</code>,</li>
+<li><code>s</code> is <code>-s, --silent        Silent mode</code></li>
+<li><code>S</code> is <code>-S, --show-error    Show error even when -s is used</code></li>
+<li><code>L</code> is <code>-L, --location      Follow redirects</code></li>
+</ul>
+<p>In light of our curl command to get data from the download docker URL for Linux Ubuntu, we want to: * fail silently on any HTTP errors and have silence about the processing, * BUT we do want to know about any errors during this download, * and we want <code>curl</code> to allow any redirects in case the maintainers of the download site created some redirects for downloads.</p>
+<p>Wow! The <code>curl</code> routine can do a lot. Peruse the other options shown using <code>curl --help</code> in a Linux command terminal.</p>
+<p>In case you are not familiar, the <code>|</code> symbol is terminal command short hand for "take the output from the command to the left, and send it, or ‘pipe’ it, as input to the command on the right.</p>
+<p>We need to be super user, <code>sudo</code>, for the step to the right of the pipe - <code>|</code>. As super user, gpg. Wait, what does gpg do? First, it stands for GNU Privacy Guard. Second, it allows secure information transmission between parties and can verify that the message origin is genuine.</p>
+<p>OK, but what does the <code>--dearmor</code> do? Well, that was a bit harder to track down, because it does not show up when running <code>gpg --help</code>. First, the <code>--armor</code> option “create[s] ascii armored output”. Thus, and second, the <code>--dearmor</code> option “unwrap[s] a file already in PGP ASCII armor”. I learnt this from <a href="https://www.linuxjournal.com/article/8732">GnuPG Hacks</a> on the <a href="https://www.linuxjournal.com/">Linux Journal</a> site.</p>
+<p>Wow, we are making progress through this long command thanks to web searching help. Now, let’s understand the <code>-o</code> option for <code>gpg</code> - <code>-o, --output FILE           write output to FILE</code>. Oh nice! That helps the next part make sense. We are sending the output from the command before the pipe symbol, <code>|</code>, thru <code>gpg</code> before we write it to a file in our Linux files system.</p>
+<p>In summary, we are securely obtaining some important <code>keyring</code> information that we need using curl that will enable us to interact with the official docker repositories, and that information is wrapped in <strong>armor</strong>, which we need to remove BEFORE we write it to our file system. And that file name will be named <code>docker-archive-keyring.gpg</code> and will be located in <code>/usr/share/keyrings/</code>. This <strong>keyring</strong> is important to allow us to securely access the docker repositories. Phew! That was a lot - now we know. BUT WAIT! There’s more!</p>
+<h3 id="storing-the-road-to-and-the-procedures-for-and-the-keys-to-get-into-the-docker-repositories">Storing The Road To, And The Procedures For, And The Keys To Get Into, The Docker Repositories</h3>
+<p>Now we get to walk through the next command. The next command simply stores the location of the Docker repository that we plan to use. It ensures that it becomes part of our system’s known set of repositories. This way, we will be informed of updates to the Docker applications, so that we can take advantage of them.</p>
+<pre class="shell"><code>echo &quot;deb [arch=$(dpkg --print-architecture) \
+    signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] \
+    https://download.docker.com/linux/ubuntu focal stable&quot; | \
+    sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null</code></pre>
+<p>I know that looks daunting, but I assure you that it’s not. Let’s break it down into its component parts.</p>
+<p>The <code>echo</code> terminal command does what it says. It echos the content following it that is in quotes. If you’ve never played with it, I encourage you to do so.</p>
+<p>Let’s start at a high level and then go back to the details. All the stuff in the quotes is __echo__ed as input THROUGH the pipe, <code>|</code>. The information passing THROUGH the pipe becomes input to the <code>tee</code> command that we run as superuser - <code>sudo</code>. The <code>tee</code> command copies standard input, that is coming THROUGH the pipe, to a file. We’ve given the file name and location that <code>tee</code> should write to. The <code>/etc/apt/sources.list.d/docker.list</code> is the directory where Ubuntu based flavors of Linux likes to store repository list files to.</p>
+<p>What does the <code>&gt; /dev/null</code> part do? The `` file is the black hole file for Linux distributions. WHAT?!?! It’s just a convenience file for throwing stuff into a digital black hole. It’s best if I show you.</p>
+<p>Notice that if echo stuff through a pipe to a file with the tee command, the echo that stuff still displays as output in the terminal. We simply want to avoid producing this output to the terminal. How do we do that?</p>
+<pre class="shell"><code>thom@thom-PT5610:~/Tests$ echo &quot;This is some stuff&quot; | tee ./dev_null_test.txt
+This is some stuff
+thom@thom-PT5610:~/Tests$ </code></pre>
+<p>We send the echo output to <code>/dev/null</code>. Now we get no output from our echo to the terminal.</p>
+<pre class="shell"><code>thom@thom-PT5610:~/Tests$ echo &quot;This is some stuff&quot; | tee ./dev_null_test.txt &gt; /dev/null
+thom@thom-PT5610:~/Tests$ </code></pre>
+<p>That was a lot to explain a very simple Linux command line principle. However, now it’s ours. We can use it moving forward when convenient.</p>
+<p>What does the <code>$(dpkg --print-architecture)</code> part do for us? It automates the provision of information. Run the <code>dpkg --print-architecture</code> part by itself in a terminal on the command line. It tells you what your system architecture type is. For my system …</p>
+<pre class="shell"><code>thom@thom-PT5610:~/Tests$ dpkg --print-architecture
+amd64
+thom@thom-PT5610:~/Tests$</code></pre>
+<p>That’s cool - right? Consider this next example of a command line that was meant to automate even more information collection.</p>
+<pre class="shell"><code>echo &quot;deb [arch=$(dpkg --print-architecture) \
+    signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] \
+    https://download.docker.com/linux/ubuntu \
+    $(lsb_release -cs) stable&quot; | \
+    sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null</code></pre>
+<p>The <code>$(lsb_release -cs)</code> automates filling in a specific release candidate for docker on your system. However, <code>https://download.docker.com/linux/ubuntu</code> might not have a release for your system. This happened to me as shown in the following command line run in my terminal.</p>
+<pre class="shell"><code>thom@thom-PT5610:~/Tests$ lsb_release -cs
+una
+thom@thom-PT5610:~/Tests$</code></pre>
+<p>If you to go to <a href="https://download.docker.com/linux/ubuntu/dists/">The index of Linux Ubuntu dists</a> for Docker, you will find that <code>una</code> isn’t there. At least it wasn’t there when I looked at the time of this writing.</p>
+<p>Also, <a href="https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04">How To Install and Use Docker on Ubuntu 20.04</a> suggests …</p>
+<pre class="shell"><code>sudo add-apt-repository &quot;deb [arch=amd64] \
+    https://download.docker.com/linux/ubuntu focal stable&quot;</code></pre>
+<p>That’s why we used <code>focal stable</code>, which is there in <a href="https://download.docker.com/linux/ubuntu/dists/">The index of Linux Ubuntu dists</a>.<br />
+In my experience, <code>focal</code> seems to frequently be a good <strong><em>general</em></strong> release candidate for many packages other than just Docker.</p>
+<p>Once the above set of commands have been run successfully, we should first update our system with</p>
+<pre class="shell"><code>sudo apt-get update</code></pre>
+<p>Watch while it runs. You should see it surveying the docker repository among other Docker repositories.</p>
+<h2 id="actually-installing-docker-applications">Actually Installing Docker Applications</h2>
+<p>With all of the previous setup steps complete, we can <strong>FINALLY</strong> run the following command to install all that we need for Docker.</p>
+<pre class="shell"><code>sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin</code></pre>
+<p>Here are descriptions of each of those packages:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Package Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>docker-ce</td>
+<td>free and open-source Docker containerization platform</td>
+</tr>
+<tr class="even">
+<td>docker-ce-cli</td>
+<td>provides the docker binary client that talks to the dockerd API, either on a local socket or remotely - you can build and run containers using only the API without this client</td>
+</tr>
+<tr class="odd">
+<td>containerd.io</td>
+<td>a daemon that manages the complete container lifecycle on a host system, from image transfer and storage to container execution and supervision to low-level storage to network attachments and beyond</td>
+</tr>
+<tr class="even">
+<td>docker-compose-plugin</td>
+<td>a tool for defining and running multi-container Docker applications</td>
+</tr>
+</tbody>
+</table>
+<p>After all those installs, we need to start the Docker daemon. You can do so using the following command.</p>
+<pre class="shell"><code>sudo dockerd</code></pre>
+<p>Sometimes, you can have some challenges starting the Docker daemon. The StackOverflow page <a href="https://stackoverflow.com/questions/44678725/cannot-connect-to-the-docker-daemon-at-unix-var-run-docker-sock-is-the-docker">Docker daemon start challenges</a> will likely have one of the solutions that will help you.</p>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>1 Dockerfiles and Commands</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<h1 id="docker-images-containers-commands-and-dockerfiles">Docker Images, Containers, Commands, and Dockerfiles</h1>
+<figure>
+<img src="Docker_Logo.png" alt="Docker Logo" /><figcaption>Docker Logo</figcaption>
+</figure>
+<p>From the <a href="https://www.docker.com/resources/what-container/">Docker site</a> …</p>
+<blockquote>
+<p>Available for both Linux and Windows-based applications, containerized software will always run the same, regardless of the infrastructure. Containers isolate software from its environment and ensure that it works uniformly despite differences for instance between development and staging.</p>
+</blockquote>
+<h2 id="what-is-a-docker-image">What Is A Docker Image</h2>
+<p>Again, from the <a href="https://www.docker.com/resources/what-container/">Docker site</a>.</p>
+<blockquote>
+<p>A Docker container image is a lightweight, standalone, <strong>executable</strong> package of software that includes everything needed to run an application: code, runtime, system tools, system libraries and settings.</p>
+</blockquote>
+<p>The main point is that images once started in Docker engine and running in a Docker container will always run the same no matter what hardware they are run on. The container runs it’s own file system, and this provides the greatest source of isolation to ensure this constant operation.</p>
+<p>AND if you run multiple containers, they are all isolated from one another UNLESS you design a way for them to interact.</p>
+<h2 id="what-is-a-docker-container">What Is A Docker Container</h2>
+<p>Also from the <a href="https://www.docker.com/resources/what-container/">Docker Site</a></p>
+<blockquote>
+<p>A container is a standard unit of software that packages up code and all its dependencies so the application runs quickly and reliably from one computing environment to another.</p>
+</blockquote>
+<p>and</p>
+<blockquote>
+<p>Container images become containers at runtime and in the case of Docker containers – images become containers when they run on Docker Engine.</p>
+</blockquote>
+<h1 id="docker-commands">Docker Commands</h1>
+<p>Some common docker commands that you’d want to keep handy are:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docker –version</code></td>
+<td>reports the currently installed version of docker</td>
+</tr>
+<tr class="even">
+<td><code>docker pull &lt;image_name&gt;</code></td>
+<td>pulls image_name from docker repository such as hub.docker.com</td>
+</tr>
+<tr class="odd">
+<td><code>docker build -t image_tagname dockerfile_dir</code></td>
+<td>build a docker container named <code>tagname</code> with <code>-t image_tagname</code><br>using file named <code>Dockerfile</code> in directory <code>dockerfile_dir</code><br>Example: <code>docker build -t my_container_name .</code>, where <code>.</code> specifies the current directory<br>The <code>image_tagname</code> is handy for having slightly different versions using the same <code>Dockerfile</code></td>
+</tr>
+<tr class="even">
+<td><code>docker ps</code></td>
+<td>returns a list of the running docker containers. Add <code>-a</code> to show all running and non-running containers</td>
+</tr>
+<tr class="odd">
+<td><code>docker run -it &lt;container_name&gt; first_command</code></td>
+<td>run container_name, interactively, and run first_command in it<br>NOTE: You do NOT need to use <code>-it</code> or <code>first_command</code>. You could just run <code>docker run &lt;container_name&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>docker exec -it &lt;container_name&gt; first_command</code></td>
+<td>much like the run previous run command, but used to access an already running container</td>
+</tr>
+<tr class="odd">
+<td><code>docker image ls</code></td>
+<td>returns a list of all Docker images on your computer</td>
+</tr>
+<tr class="even">
+<td><code>docker stop &lt;container_id&gt;</code></td>
+<td>stops a running container specified by the container’s id</td>
+</tr>
+<tr class="odd">
+<td><code>docker kill &lt;container_id&gt;</code></td>
+<td>kills a running container when you don’t want to wait for a typical shutdown process</td>
+</tr>
+<tr class="even">
+<td><code>docker commit &lt;container_id&gt; &lt;user_name/image_name&gt;</code></td>
+<td>creates a new image of an edited container on your local computer</td>
+</tr>
+<tr class="odd">
+<td><code>docker login</code></td>
+<td>login to your account on the docker hub repository; you can create a free account if you do not have one</td>
+</tr>
+<tr class="even">
+<td><code>docker push &lt;user_name/image_name&gt;</code></td>
+<td>used to push an image of yours to your docker hub repository</td>
+</tr>
+<tr class="odd">
+<td><code>docker images</code></td>
+<td>lists all the locally stored docker images</td>
+</tr>
+<tr class="even">
+<td><code>docker rm &lt;container_id&gt;</code></td>
+<td>used to delete <strong>stopped</strong> containers</td>
+</tr>
+<tr class="odd">
+<td><code>docker rmi &lt;image_id&gt;</code></td>
+<td>used to delete images from your local computer storage</td>
+</tr>
+</tbody>
+</table>
+<p>See also <a href="https://www.edureka.co/blog/docker-commands/">Top 15 Docker Commands – Docker Commands Tutorial</a>.</p>
+<h1 id="dockerfiles">Dockerfiles</h1>
+<p>A Dockerfile contain instructions for building images.</p>
+<p>From <a href="https://docs.docker.com/engine/reference/builder/">Dockerfile reference</a>,</p>
+<blockquote>
+<p>Docker can build images automatically by reading the instructions from a Dockerfile. A Dockerfile is a text document that contains all the commands a user could call on the command line to assemble an image. Using <code>docker build</code> users can create an automated build that executes several command-line instructions in succession.</p>
+</blockquote>
+<h2 id="dockerfile-commands">Dockerfile Commands</h2>
+<p>The Dockerfile commands in the table below are very common and will serve most of your Dockerfile needs. There are more Dockerfile commands that these though.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>FROM docker_image_name</code></td>
+<td>creates an initial layer FROM an existing image</td>
+</tr>
+<tr class="even">
+<td><code>WORKDIR directory_on_image</code></td>
+<td>changes the specified directory_on_image to be the working directory</td>
+</tr>
+<tr class="odd">
+<td><code>COPY client_file(s) image_file(s)</code></td>
+<td>COPies files from the client that docker is running on into the image</td>
+</tr>
+</tbody>
+</table>
+| <code>ADD source image_destination</code> | Copy files 3 ways:
+<ol>
+<li>
+from client storage into image
+</li>
+<li>
+moving tarball from client and extracting in image
+</li>
+<li>
+from URL into image
+</li>
+</ol>
+<p>| | <code>RUN command</code> | runs Linux commands on the image’s command line | the Linux commands are run | | <code>ENV environment_variable_name=environment_variable_value</code> | | | EXPOSE port_number | tells Docker the port our container will start on | | USER username | specifies the user that should run the application | | <code>ENTRYPOINT command_in_image [options]</code> | command(s) that will always run when this image launches into a container | | <code>CMD command_in_image [options]</code> | command(s) that are passed to ENTRYPOINT unless overridden during <code>docker run</code> on the command line |</p>
+<p>For understanding ENTRYPOINT and CMD better and how they relate, I like <a href="https://stackoverflow.com/a/34245657/996205">THIS</a> StackOverflow answer.</p>
+</body>
+</html>
