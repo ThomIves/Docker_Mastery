@@ -1,5 +1,7 @@
 # Building Docker Images Without Being Root In The Image
 
+![Docker Logo](../Docker_Logo.png)
+
 I love being sudo (superuser, root) in Linux.
 It makes me feel powerful and unrestrained!
 But being sudo, and requiring sudo all the time, is NOT always a good thing.
@@ -16,7 +18,7 @@ I want to find the straight path and bring some light into this situation to bur
 
 In your search to use Docker in Linux without sudo, you might come across "[Post-installation steps for Linux](https://docs.docker.com/engine/install/linux-postinstall/)" on the main Docker site.
 What they explain there does not make it so that you are NOT root.
-It only makes it so that you do not need to do "type" sudo.
+It only makes it so that you do not need to "type" sudo.
 At least they warn us about this.
 There are other links that will also lead you down this "don't have to type sudo" path.
 [This](https://askubuntu.com/questions/477551/how-can-i-use-docker-without-sudo) page on the AskUbuntu area of StackExchange explains things very well with regard to this issue.
@@ -38,7 +40,7 @@ However, I believe this post will help those who've purchased his course around 
 A good guide is provided by John Papa that is called [Node and npm without sudo](https://www.johnpapa.net/node-and-npm-without-sudo/).
 PLEASE look through that guide and apply it to your own Linux box OR your own Linux virtual machine.
 If you follow that guide, you will be able to initialize new `npm` instances for your nodejs projects without being sudo / root.
-This is a good to have setup.
+This is a "good to have" setup.
 However, doing so on your own machine that you control and are using for development is not so crucial.
 I mean, it's a great practice to get into, but we need this most in the actual released application.
 

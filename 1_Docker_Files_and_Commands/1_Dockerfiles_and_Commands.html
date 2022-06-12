@@ -16,7 +16,7 @@
 <body>
 <h1 id="docker-images-containers-commands-and-dockerfiles">Docker Images, Containers, Commands, and Dockerfiles</h1>
 <figure>
-<img src="Docker_Logo.png" alt="Docker Logo" /><figcaption>Docker Logo</figcaption>
+<img src="../Docker_Logo.png" alt="Docker Logo" /><figcaption>Docker Logo</figcaption>
 </figure>
 <p>From the <a href="https://www.docker.com/resources/what-container/">Docker site</a> …</p>
 <blockquote>
@@ -163,5 +163,43 @@ from URL into image
 </ol>
 <p>| | <code>RUN command</code> | runs Linux commands on the image’s command line | the Linux commands are run | | <code>ENV environment_variable_name=environment_variable_value</code> | | | EXPOSE port_number | tells Docker the port our container will start on | | USER username | specifies the user that should run the application | | <code>ENTRYPOINT command_in_image [options]</code> | command(s) that will always run when this image launches into a container | | <code>CMD command_in_image [options]</code> | command(s) that are passed to ENTRYPOINT unless overridden during <code>docker run</code> on the command line |</p>
 <p>For understanding ENTRYPOINT and CMD better and how they relate, I like <a href="https://stackoverflow.com/a/34245657/996205">THIS</a> StackOverflow answer.</p>
+<p>Dockerfile …</p>
+<p>FROM some_image_in_the_cloud_according_to_rules</p>
+<hr />
+<p><code>sudo docker build -t react-app .</code></p>
+<pre class="shell"><code>Sending build context to Docker daemon  1.444MB
+Step 1/1 : FROM node:16.14.0-alpine3.15
+16.14.0-alpine3.15: Pulling from library/node
+3d2430473443: Pull complete 
+b60fa0ff74d7: Pull complete 
+dc7a390288bd: Pull complete 
+33306f9c18eb: Pull complete 
+Digest: sha256:2eafdff61134201bb13e452ae5515ac181126d28d91d548b048dab66140adbe6
+Status: Downloaded newer image for node:16.14.0-alpine3.15
+ ---&gt; beac28f7728d
+Successfully built beac28f7728d
+Successfully tagged react-app:latest</code></pre>
+<hr />
+<p><code>sudo docker images</code></p>
+<p>OR</p>
+<p><code>sudo docker image ls</code></p>
+<pre class="shell"><code>REPOSITORY   TAG                  IMAGE ID       CREATED        SIZE
+node         16.14.0-alpine3.15   beac28f7728d   2 months ago   110MB
+react-app    latest               beac28f7728d   2 months ago   110MB</code></pre>
+<hr />
+<p><code>docker run -it react-app</code></p>
+<pre class="shell"><code>Welcome to Node.js v16.14.0.
+Type &quot;.help&quot; for more information.
+&gt; const x = 1
+undefined
+&gt; console.log(x)
+1
+undefined
+&gt; </code></pre>
+<hr />
+<p><code>docker run -it react-app sh</code></p>
+<pre class="shell"><code>/ # ls
+bin    dev    etc    home   lib    media  mnt    opt    proc   root   run    sbin   srv    sys    tmp    usr    var
+/ #</code></pre>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Docker Images, Containers, Commands, and Dockerfiles
 
-![Docker Logo](Docker_Logo.png)
+![Docker Logo](../Docker_Logo.png)
 
 
 From the [Docker site](https://www.docker.com/resources/what-container/) ...
@@ -78,3 +78,67 @@ There are more Dockerfile commands that these though.
 | `CMD command_in_image [options]` | command(s) that are passed to ENTRYPOINT unless overridden during `docker run` on the command line |
 
 For understanding ENTRYPOINT and CMD better and how they relate, I like [THIS](https://stackoverflow.com/a/34245657/996205) StackOverflow answer.
+
+Dockerfile ...
+
+FROM some_image_in_the_cloud_according_to_rules
+
+---
+
+`sudo docker build -t react-app .`
+
+```shell
+Sending build context to Docker daemon  1.444MB
+Step 1/1 : FROM node:16.14.0-alpine3.15
+16.14.0-alpine3.15: Pulling from library/node
+3d2430473443: Pull complete 
+b60fa0ff74d7: Pull complete 
+dc7a390288bd: Pull complete 
+33306f9c18eb: Pull complete 
+Digest: sha256:2eafdff61134201bb13e452ae5515ac181126d28d91d548b048dab66140adbe6
+Status: Downloaded newer image for node:16.14.0-alpine3.15
+ ---> beac28f7728d
+Successfully built beac28f7728d
+Successfully tagged react-app:latest
+```
+
+---
+
+`sudo docker images`
+
+OR
+
+`sudo docker image ls`
+
+```shell
+REPOSITORY   TAG                  IMAGE ID       CREATED        SIZE
+node         16.14.0-alpine3.15   beac28f7728d   2 months ago   110MB
+react-app    latest               beac28f7728d   2 months ago   110MB
+```
+
+---
+
+`docker run -it react-app`
+
+```shell
+Welcome to Node.js v16.14.0.
+Type ".help" for more information.
+> const x = 1
+undefined
+> console.log(x)
+1
+undefined
+> 
+```
+
+---
+
+`docker run -it react-app sh`
+
+```shell
+/ # ls
+bin    dev    etc    home   lib    media  mnt    opt    proc   root   run    sbin   srv    sys    tmp    usr    var
+/ #
+```
+
+
