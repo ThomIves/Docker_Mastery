@@ -31,6 +31,7 @@ In this lesson, we will learn how to launch that same container from a Digital O
 This is __ONLY__ a conceptual level lesson to help with this learning step.
 There's still more ground to cover for:
 
+* establishing a domain name for the page,
 * establishing greater security,
 * making the page dynamic,
 * adding a backend,
