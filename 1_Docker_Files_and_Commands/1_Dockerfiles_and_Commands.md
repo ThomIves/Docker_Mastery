@@ -1,6 +1,6 @@
 # Docker Images, Containers, Commands, and Dockerfiles
 
-![Docker Logo](../Docker_Logo.png)
+![Docker Logo](Docker_Logo.png)
 
 
 From the [Docker site](https://www.docker.com/resources/what-container/) ...

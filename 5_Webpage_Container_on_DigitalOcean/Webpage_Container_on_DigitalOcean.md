@@ -1,8 +1,10 @@
-# Serve A Website From A Docker Container Running In A Digital Ocean Droplet (Virtual Machine)
+# Webpage From A Docker Container Running On A Digital Ocean Virtual Machine
+
+> DigitalOcean calls their Virtual Machines Droplets
 
 ## Introduction And Background
 
-![Docker Logo](../Docker_Logo.png)
+![Docker Logo](Docker_Logo.png)
 
 We now want to take the next step from the last lesson.
 The last lesson covered how to serve a static website from a Docker container.

@@ -1,9 +1,9 @@
 # NGINX Served Static Website In Docker
 
-![Docker Logo](../Docker_Logo.png)
+![Docker Logo](Docker_Logo.png)
 
 Up to this point, we've gone over Docker installation and Docker concepts. 
-In the last lesson, we also learned how to simply launch a Docker image straight from the web in one command line command. 
+In the last lesson, we also learned how to simply launch a Docker image straight from a downloaded image off the web in one command line command. 
 Docker is very powerful and flexible.
 In this lesson, we want to continue the beginner lab and go to the next lesson.
 BUT we will also take that next lesson to the next logical level.
@@ -221,6 +221,8 @@ We are a step closer to building our own websites using Docker and NGINX.
 We are also a step closer to serving up our own websites using a cloud service such as Digital Ocean or one of those other 3 big cloud services.
 
 ![My Docker NGINX Static Website](Docker_NGINX_Static_Website.png)
+
+Book: The Linux Command Line
 
 # Summary
 

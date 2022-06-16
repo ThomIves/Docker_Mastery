@@ -1,6 +1,6 @@
 # Building Docker Images Without Being Root In The Image
 
-![Docker Logo](../Docker_Logo.png)
+![Docker Logo](Docker_Logo.png)
 
 I love being sudo (superuser, root) in Linux.
 It makes me feel powerful and unrestrained!

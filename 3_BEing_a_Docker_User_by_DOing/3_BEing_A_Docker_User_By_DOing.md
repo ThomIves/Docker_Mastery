@@ -1,6 +1,6 @@
 # BEing A Docker User By DOing
 
-![Docker Logo](../Docker_Logo.png)
+![Docker Logo](Docker_Logo.png)
 
 
 If you finished Mosh's Docker course on Code with Mosh, and you are eager to learn more, you only need to go to the [Docker Docs Site](https://docs.docker.com/).
@@ -31,7 +31,7 @@ The __readme.md__ file acts as a great HTML launch point for a great set of init
 Notice that they have a section for __Setup__.
 I encourage you to at least look through it.
 One of my earlier Docker PDF posts covered __Docker Concepts and Install__.
-Here's a link to the PDF for that in my [DagsHub](https://dagshub.com/) repo [Docker Concepts And Install](https://dagshub.com/ThomIves/Docker_Mastery/src/master/Docker_Logo.png).
+Here's a link to the PDF for that in my [DagsHub](https://dagshub.com/) repo [Docker Concepts And Install](https://dagshub.com/ThomIves/Docker_Mastery/src/master/0_Docker_Concepts_and_Install).
 Which install guide should you study?
 I'd recommend looking at several install guides, so that you'll understand your options.
 
