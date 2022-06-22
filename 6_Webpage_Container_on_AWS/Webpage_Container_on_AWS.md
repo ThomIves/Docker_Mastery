@@ -52,17 +52,17 @@ Even if you need every detail, this high level procedure will help you.
 The high level steps of our procedure will also serve as the approximate or exact titles for each section that covers the procedural steps in detail.
 
 Here are the high level procedural steps that we will follow.
-1. Create a free DigitalOcean account.
-1. Create a new project within your DigitalOcean account.
-1. Create a droplet (virtual machine) within your DigitalOcean account.
-1. Establish a secure shell connection between our local machine and our DigitalOcean droplet.
-1. Use the command line of our droplet from our local machine.
-1. Install the Docker engine and Docker Compose on our droplet.
-1. Setup SFTP between our local machine and our droplet to transfer files from our local machine to the droplet file system.
-1. SFTP our Dockerfile and our HTML file to our droplet.
-1. Build our Docker image to create a Docker container on our Droplet.
-1. Run the Docker container in detached mode on the droplet.
-1. Check to see that we can access our simple static website that is running in a Docker container on our DigitalOcean droplet.
+1. Create a free AWS account.
+1. Create a new project within your AWS account.
+1. Create a virtual machine (VM) within your AWS account.
+1. Establish a secure shell connection between our local machine and our AWS VM.
+1. Use the command line of our VM from our local machine.
+1. Install the Docker engine and Docker Compose on our VM.
+1. Setup SFTP between our local machine and our VM to transfer files from our local machine to the VM file system.
+1. SFTP our Dockerfile and our HTML file to our VM.
+1. Build our Docker image to create a Docker container on our VM.
+1. Run the Docker container in detached mode on the VM.
+1. Check to see that we can access our simple static website that is running in a Docker container on our AWS VM.
 
 You may come across some other great tutorials that go about things a little bit differently.
 Those procedures are OK.
@@ -134,7 +134,9 @@ We will need that to connect to our webpage once we run our Docker container.
 
 ![VM Setup Area 5](VM_5.png)
 
-## Install The Docker Engine (And Docker Compose) On Our Droplet
+## Install The Docker Engine (And Docker Compose) On Our Virtual Machine
+
+This is the same procedure from the previous lesson, so you can skip it if you've seen that.
 
 The procedures below are identical to the ones in the previous lesson.
 

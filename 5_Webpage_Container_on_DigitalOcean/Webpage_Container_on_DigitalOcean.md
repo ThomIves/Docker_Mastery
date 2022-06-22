@@ -11,7 +11,7 @@ The last lesson covered how to serve a static website from a Docker container.
 This next step is a very real world operational step.
 We want to launch that same website container on a production level cloud platform - DigitalOcean.
 
-Digital Ocean is like AWS, Azure, and GCP in principle, but it is more simple than all of those.
+DigitalOcean is like AWS, Azure, and GCP in principle, but it is more simple than all of those.
 I like to say that it's more elegant - beautiful and powerful - with just what we need.
 While Digital Ocean is powerful, it's more of a "bring your own tools and approaches" kind of cloud platform.
 They aren't trying to invent a bunch of new tools that "code it myself" practitioners don't really want or need.
@@ -29,7 +29,7 @@ In the previous lesson, we looked at my repo [Docker Served Static Website](http
 We went over lesson 2.0 of the Beginner Lab for Docker on the Docker docs website.
 I hope you will look through the earlier lessons for this __Docker Mastery Journey__ if you feel like you are missing something in this lesson.
 
-In this lesson, we will learn how to launch that same container from a Digital Ocean virtual machine called a droplet.
+In this lesson, we will learn how to launch that same container from a DigitalOcean virtual machine called a droplet.
 This is __ONLY__ a conceptual level lesson to help with this learning step.
 There's still more ground to cover for:
 
